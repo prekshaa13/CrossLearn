@@ -1,0 +1,12 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Frontend build output (created by `npm run build`)
+backend/dist/
+
+# Installed packages
+frontend/node_modules/
+
+# Local settings and secrets (use .env.example as the template)
+.env
