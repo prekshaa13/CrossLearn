@@ -59,7 +59,8 @@ def logout():
 def microsoft_login():
     if not config.AZURE_CLIENT_ID:
         abort(500, "Microsoft login is not configured. Set the AZURE_* values in .env")
-    flow = msal_app().initiate_auth_code_flow(["User.Read"], redirect_uri=config.REDIRECT_URI)
+    # prompt="login" makes Microsoft ask for credentials every time, even if the browser is already signed in
+    flow = msal_app().initiate_auth_code_flow(["User.Read"], redirect_uri=config.REDIRECT_URI, prompt="login")
     session["flow"] = flow
     return redirect(flow["auth_uri"])
 
