@@ -139,6 +139,7 @@ CREATE TABLE IF NOT EXISTS credit_transactions (
     amount      INT NOT NULL,
     reason      TEXT NOT NULL,
     session_id  INT REFERENCES sessions(id),
+    payment_ref TEXT UNIQUE,  -- Stripe checkout id, stops one payment being credited twice
     created_at  TIMESTAMP NOT NULL DEFAULT now()
 );
 CREATE TABLE IF NOT EXISTS feedback (

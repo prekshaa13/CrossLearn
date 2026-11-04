@@ -27,7 +27,13 @@ def sign_in(email, first_name, last_name=""):
 
 @bp.get("/api/config")
 def get_config():
-    return jsonify(devLogin=config.DEV_LOGIN, microsoftLogin=bool(config.AZURE_CLIENT_ID))
+    return jsonify(
+        devLogin=config.DEV_LOGIN,
+        microsoftLogin=bool(config.AZURE_CLIENT_ID),
+        paymentsEnabled=bool(config.STRIPE_SECRET_KEY),
+        creditPriceCents=config.CREDIT_PRICE_CENTS,
+        currency=config.CURRENCY,
+    )
 
 
 @bp.get("/api/me")

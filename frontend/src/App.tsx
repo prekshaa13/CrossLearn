@@ -21,7 +21,8 @@ const NAV: { id: Screen; label: string; icon: string; adminOnly?: boolean }[] = 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [screen, setScreen] = useState<Screen>("dashboard");
+  // Returning from the Stripe payment page lands on the credits screen
+  const [screen, setScreen] = useState<Screen>(window.location.search.includes("payment=") ? "credits" : "dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Reload the logged-in user (also refreshes the credit balance).

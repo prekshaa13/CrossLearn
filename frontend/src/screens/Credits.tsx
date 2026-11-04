@@ -5,6 +5,7 @@ import { Button, Card, Message, PageHeading } from "../components/ui";
 export default function Credits({ user, onChange }: { user: User; onChange: () => void }) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [hours, setHours] = useState(1);
+  const [config, setConfig] = useState({ paymentsEnabled: false, creditPriceCents: 0, currency: "usd" });
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -13,21 +14,42 @@ export default function Credits({ user, onChange }: { user: User; onChange: () =
     onChange();
   }
 
+  // Stripe sends the user back here with ?payment=success&session_id=... or ?payment=cancelled
+  async function handleReturnFromStripe() {
+    const params = new URLSearchParams(window.location.search);
+    const result = params.get("payment");
+    if (!result) return;
+    window.history.replaceState({}, "", "/"); // clear the query so a refresh does not repeat this
+    if (result === "cancelled") {
+      setError("Payment cancelled. You were not charged.");
+      return;
+    }
+    try {
+      const data = await api("/api/credits/confirm", "POST", { session_id: params.get("session_id") });
+      data.paid ? setMessage("Payment received. Your credits have been added.") : setError("Payment not completed yet.");
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
   useEffect(() => {
-    load();
+    api("/api/config").then(setConfig);
+    handleReturnFromStripe().then(load);
   }, []);
 
   async function buy() {
     setMessage("");
     setError("");
     try {
-      await api("/api/credits/buy", "POST", { hours });
-      setMessage(`Added ${hours} credit hour(s)`);
-      load();
+      const { url } = await api("/api/credits/buy", "POST", { hours });
+      window.location.href = url; // go to Stripe's payment page
     } catch (e) {
       setError((e as Error).message);
     }
   }
+
+  const total = new Intl.NumberFormat(undefined, { style: "currency", currency: config.currency.toUpperCase() })
+    .format((hours * config.creditPriceCents) / 100);
 
   return (
     <>
@@ -40,9 +62,10 @@ export default function Credits({ user, onChange }: { user: User; onChange: () =
         </div>
         <div className="row">
           <input type="number" min={1} max={20} value={hours} onChange={(e) => setHours(Number(e.target.value))} style={{ width: 80 }} />
-          <Button variant="secondary" onClick={buy}>Buy credits</Button>
+          <Button variant="secondary" onClick={buy} disabled={!config.paymentsEnabled}>Buy credits ({total})</Button>
         </div>
       </div>
+      {!config.paymentsEnabled && <p className="muted small">Buying credits is not available yet (payments are not configured).</p>}
       {message && <Message>{message}</Message>}
       {error && <Message error>{error}</Message>}
 
