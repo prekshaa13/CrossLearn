@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { Button, Card, Message } from "../components/ui";
+import logo from "../logo.png";
 
 export default function Login({ onLogin }: { onLogin: () => void }) {
   const [config, setConfig] = useState({ devLogin: false, microsoftLogin: false });
@@ -24,8 +25,9 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
     <div className="login-page">
       <div className="login-box stack">
         <div>
+          <img className="login-logo" src={logo} alt="CrossLearn logo" />
           <h1>CrossLearn</h1>
-          <p className="muted">Teach a skill, earn a credit. Spend it learning from someone else on campus.</p>
+          <p className="muted">Teach an hour. Learn an hour. </p>
         </div>
 
         <Card title="Sign in">
@@ -42,7 +44,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
                 Email
                 <input value={email} onChange={(e) => setEmail(e.target.value)} />
               </label>
-              <p className="muted small">Try pa5302@princeton.edu (admin) or alex@princeton.edu. A new email creates a new account.</p>
+              <p className="muted small">pa5302@princeton.edu (admin)</p>
               <Button variant="secondary" onClick={directLogin}>Log in</Button>
               {error && <Message error>{error}</Message>}
             </div>

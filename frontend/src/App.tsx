@@ -73,8 +73,7 @@ export default function App() {
             className={screen === item.id ? "nav-item active" : "nav-item"}
             onClick={() => { setScreen(item.id); setMenuOpen(false); }}
           >
-            <Icon name={item.icon} /> {item.label}
-          </button>
+            <Icon name={item.icon} /> {item.label}          </button>
         ))}
         <div className="sidebar-bottom">
           <button className="nav-item" onClick={logout}><Icon name="logout" /> Sign out</button>
@@ -83,11 +82,7 @@ export default function App() {
       </aside>
 
       <div className="main">
-        <header className="topbar">
-          <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
-          <span className="muted small">University Skill Exchange</span>
-          <span className="credit-pill">{user.credits} credit hours</span>
-        </header>
+        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
         <main className="content">{pages[screen]}</main>
       </div>
     </>

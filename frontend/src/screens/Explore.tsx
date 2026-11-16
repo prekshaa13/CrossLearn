@@ -94,7 +94,11 @@ export default function Explore({ user, onChange }: { user: User; onChange: () =
 
   return (
     <>
-      <PageHeading title="Explore skills" text="Find another student by name or skill." />
+      <PageHeading
+        title="Explore skills"
+        text="Find another student by name or skill."
+        action={<span className="credit-pill">{user.credits} credit hours</span>}
+      />
       <form className="search" onSubmit={submit}>
         <input placeholder="Search by name or skill..." value={query} onChange={(e) => setQuery(e.target.value)} />
         <Button type="submit">Search</Button>
