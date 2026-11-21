@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/crosslearn")
-SECRET_KEY = secrets.token_hex(32)  # signs the login cookie; new on every restart, so restarts log everyone out
+SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 PORT = int(os.environ.get("PORT", "5000"))
 
 STARTING_CREDITS = 2  # hours given to every new user
@@ -27,3 +27,4 @@ STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
 CREDIT_PRICE_CENTS = int(os.environ.get("CREDIT_PRICE_CENTS", "200"))  # price of 1 credit hour
 CURRENCY = os.environ.get("CURRENCY", "usd")
 PUBLIC_URL = os.environ.get("PUBLIC_URL", f"http://localhost:{PORT}")  # where Stripe sends people back to
+STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
