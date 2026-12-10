@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { api, Transaction, User } from "../api";
-import { Button, Card, Message, PageHeading } from "../components/ui";
+import { Button, Card, PageHeading } from "../components/ui";
 
 export default function Credits({ user, onChange }: { user: User; onChange: () => void }) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [hours, setHours] = useState(1);
+  const [hours, setHours] = useState("1"); // kept as text so the box can be emptied while typing
   const [config, setConfig] = useState({ paymentsEnabled: false, creditPriceCents: 0, currency: "usd" });
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -41,15 +41,17 @@ export default function Credits({ user, onChange }: { user: User; onChange: () =
     setMessage("");
     setError("");
     try {
-      const { url } = await api("/api/credits/buy", "POST", { hours });
+      const { url } = await api("/api/credits/buy", "POST", { hours: Number(hours) });
       window.location.href = url; // go to Stripe's payment page
     } catch (e) {
       setError((e as Error).message);
     }
   }
 
+  const count = Number(hours); // an empty box counts as 0
+  const validHours = Number.isInteger(count) && count >= 1 && count <= 20;
   const total = new Intl.NumberFormat(undefined, { style: "currency", currency: config.currency.toUpperCase() })
-    .format((hours * config.creditPriceCents) / 100);
+    .format((count * config.creditPriceCents) / 100);
 
   return (
     <>
@@ -61,13 +63,15 @@ export default function Credits({ user, onChange }: { user: User; onChange: () =
           <strong>{user.credits} hours</strong>
         </div>
         <div className="row">
-          <input type="number" min={1} max={20} value={hours} onChange={(e) => setHours(Number(e.target.value))} style={{ width: 80 }} />
-          <Button variant="secondary" onClick={buy} disabled={!config.paymentsEnabled}>Buy credits ({total})</Button>
+          <input type="number" min={1} max={20} value={hours} onChange={(e) => setHours(e.target.value)} style={{ width: 80 }} />
+          <Button variant="secondary" onClick={buy} disabled={!config.paymentsEnabled || !validHours}>
+            {validHours ? `Buy credits (${total})` : "Enter number 1 to 20"}
+          </Button>
         </div>
       </div>
       {!config.paymentsEnabled && <p className="muted small">Buying credits is not available yet (payments are not configured).</p>}
-      {message && <Message>{message}</Message>}
-      {error && <Message error>{error}</Message>}
+      {message && <p className="message payment-received">{message}</p>}
+      {error && <p className={error.startsWith("Payment cancelled") ? "message error payment-cancelled" : "message error"}>{error}</p>}
 
       <Card title="All transactions">
         <div className="table-scroll">

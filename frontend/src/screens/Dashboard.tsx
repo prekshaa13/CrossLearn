@@ -75,7 +75,7 @@ export default function Dashboard({ user, onChange, goTo }: Props) {
           {toConfirm.length + toRate.length === 0 && <p className="muted">You're all caught up.</p>}
 
           {toConfirm.map((s) => (
-            <div className="stack" key={s.id}>
+            <div className="stack todo-item" key={s.id}>
               <div>
                 <h3>{s.skill}</h3>
                 <p className="muted small">With {s.other_name} · {s.date}</p>
@@ -89,7 +89,7 @@ export default function Dashboard({ user, onChange, goTo }: Props) {
           ))}
 
           {toRate.map((s) => (
-            <div className="stack" key={s.id}>
+            <div className="stack todo-item" key={s.id}>
               <div>
                 <h3>Rate {s.skill} with {s.other_name}</h3>
                 <p className="muted small">Credits moved. Tell us how it went.</p>

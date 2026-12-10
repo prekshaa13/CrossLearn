@@ -5,7 +5,7 @@ import logo from "../logo.png";
 
 export default function Login({ onLogin }: { onLogin: () => void }) {
   const [config, setConfig] = useState({ devLogin: false, microsoftLogin: false });
-  const [email, setEmail] = useState("pa5302@princeton.edu");
+  const [email, setEmail] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -44,7 +44,6 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
                 Email
                 <input value={email} onChange={(e) => setEmail(e.target.value)} />
               </label>
-              <p className="muted small">pa5302@princeton.edu (admin)</p>
               <Button variant="secondary" onClick={directLogin}>Log in</Button>
               {error && <Message error>{error}</Message>}
             </div>

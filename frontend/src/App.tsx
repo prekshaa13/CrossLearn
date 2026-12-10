@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, User } from "./api";
+import Faq from "./components/Faq";
 import { Icon } from "./components/ui";
 import Credits from "./screens/Credits";
 import Dashboard from "./screens/Dashboard";
@@ -83,6 +84,7 @@ export default function App() {
 
       <div className="main">
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
+        <Faq key={screen} /> {/* key: closes the FAQ when you switch pages */}
         <main className="content">{pages[screen]}</main>
       </div>
     </>

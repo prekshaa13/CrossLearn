@@ -24,7 +24,7 @@ ALLOWED_EMAIL_DOMAIN = os.environ.get("ALLOWED_EMAIL_DOMAIN", "princeton.edu")
 
 # Stripe payments for "Buy credits" (use test keys from dashboard.stripe.com while developing)
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
-CREDIT_PRICE_CENTS = int(os.environ.get("CREDIT_PRICE_CENTS", "200"))  # price of 1 credit hour
+CREDIT_PRICE_CENTS = int(os.environ.get("CREDIT_PRICE_CENTS", "500"))  # price of 1 credit hour
 CURRENCY = os.environ.get("CURRENCY", "usd")
 PUBLIC_URL = os.environ.get("PUBLIC_URL", f"http://localhost:{PORT}")  # where Stripe sends people back to
 STRIPE_WEBHOOK_SECRET = os.environ.get("STRIPE_WEBHOOK_SECRET", "")
